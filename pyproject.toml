@@ -1,0 +1,57 @@
+[project]
+name = "stock-alpha-pipeline"
+version = "0.1.0"
+description = "KabuPrism: EDINET/TDnet disclosures and market data into point-in-time alpha signals"
+readme = "docs/ARCHITECTURE.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.35",
+    "duckdb>=2.0",
+    "pandas>=2.2",
+    "psycopg[binary]>=3.2",
+    "psycopg-pool>=3.2",
+    "pyarrow>=17",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[s3]>=1.35",
+    "moto[s3]>=5.0",
+    "mypy>=1.11",
+    "pandas-stubs>=2.2",
+    "pyarrow-stubs>=17",
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "integration: needs a real PostgreSQL (set TEST_DATABASE_URL)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["moto.*", "duckdb.*"]
+ignore_missing_imports = true
